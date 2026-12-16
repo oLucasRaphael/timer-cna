@@ -10,7 +10,8 @@ interface SolveListProps {
   /** Tempos do competidor, do mais recente para o mais antigo. */
   solves: readonly Solve[];
   summary: CompetitorSummary;
-  onDelete: (id: string) => void;
+  /** Sem onDelete, a lista é somente leitura (telão). */
+  onDelete?: (id: string) => void;
 }
 
 export function SolveList({ competitor, solves, summary, onDelete }: SolveListProps) {

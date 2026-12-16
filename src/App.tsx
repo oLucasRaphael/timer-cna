@@ -23,14 +23,20 @@ import { SolveList } from './components/SolveList';
 import { SidebarTabs, type SidebarView } from './components/SidebarTabs';
 import { RankingList } from './components/RankingList';
 import { ShareStatus } from './components/ShareStatus';
-import { useServerInfo } from './sync/useServerInfo';
+import type { ServerStatus } from './sync/useServerInfo';
 import { useStatePublisher } from './sync/useStatePublisher';
 import { useLivePublisher } from './sync/useLivePublisher';
 import type { LiveTimer, SharedState } from './sync/types';
 
 const SETTINGS_KEY = 'ctrlplay-timer:settings:v1';
 
-export function App() {
+interface AppProps {
+  /** Resultado da verificação do servidor do placar (feita no Root). */
+  server: ServerStatus;
+}
+
+/** Placar: registra os tempos (teclado ou QiYi) e, se houver servidor, envia aos telões. */
+export function App({ server }: AppProps) {
   const [settings, setSettings] = useLocalStorage<Settings>(SETTINGS_KEY, DEFAULT_SETTINGS, parseSettings);
   const { solves, addSolve, setPenalty, removeSolve, replaceAll } = useSolves();
   const isStackmat = settings.mode === 'stackmat';
@@ -94,7 +100,6 @@ export function App() {
   const atRest = isStackmat ? phase !== 'running' : timer.phase === 'idle' || timer.phase === 'stopped';
 
   // --- Compartilhamento com os telões (só quando servido pelo servidor do placar) ---
-  const server = useServerInfo();
   const publishing = server.status === 'connected' && server.canEdit;
   const sharedState = useMemo<SharedState>(
     () => ({ competitor: settings.competitor, solves }),
