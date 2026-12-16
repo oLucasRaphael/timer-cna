@@ -1,11 +1,8 @@
 import { useEffect } from 'react';
 import type { UseTimerResult } from './useTimer';
+import { isTypingTarget } from '../lib/dom';
 
 type TimerControls = Pick<UseTimerResult, 'press' | 'release' | 'stop' | 'cancel'>;
-
-const isTypingTarget = (target: EventTarget | null): boolean =>
-  target instanceof HTMLElement &&
-  (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 
 /**
  * Liga o teclado ao timer:

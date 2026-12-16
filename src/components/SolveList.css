@@ -4,9 +4,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding: var(--gap);
-  background: var(--color-surface);
-  border-radius: var(--radius);
 }
 
 .solve-list__header {
@@ -16,13 +13,9 @@
   gap: 0.5rem;
 }
 
-.solve-list__title {
-  margin: 0;
-  font-size: 1.3em;
-}
-
 .solve-list__competitor {
   margin: 0;
+  font-size: 1.2em;
   color: var(--color-primary);
   font-weight: 600;
   overflow: hidden;
@@ -30,21 +23,42 @@
   white-space: nowrap;
 }
 
-.solve-list__best {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  padding: 0.6em 0.8em;
-  border-radius: calc(var(--radius) * 0.75);
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+.solve-list__progress {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.solve-list__best strong {
-  margin-left: auto;
-  font-size: 1.35em;
+.solve-list__stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.solve-list__stat {
+  padding: 0.5em 0.75em;
+  border-radius: calc(var(--radius) * 0.75);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.solve-list__stat dt {
+  font-size: 0.85em;
+  color: var(--color-text-muted);
+}
+
+.solve-list__stat dd {
+  margin: 0;
+  font-size: 1.3em;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--color-text);
+}
+
+.solve-list__stat--highlight {
+  background: var(--color-primary-soft);
+}
+
+.solve-list__stat--highlight dt {
+  color: var(--color-primary);
 }
 
 .solve-list__empty {
@@ -98,6 +112,10 @@
 
 .solve-item--dnf .solve-item__time {
   color: var(--color-dnf);
+}
+
+.solve-item--extra {
+  opacity: 0.45;
 }
 
 .solve-item__delete {

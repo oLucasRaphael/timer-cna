@@ -12,8 +12,14 @@
   color: var(--color-text-muted);
 }
 
+.competitor__row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+}
+
 .competitor__input {
-  width: min(36rem, 70vw);
+  width: min(32rem, 55vw);
   padding: 0.3em 0.6em;
   font-size: var(--size-competitor);
   font-weight: 600;
@@ -32,4 +38,44 @@
 .competitor__input:focus {
   outline: none;
   border-color: var(--color-primary);
+}
+
+.competitor__next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0 1em;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--color-surface);
+  border: 2px solid var(--color-surface-strong);
+  border-radius: var(--radius);
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.competitor__next:not(:disabled):hover {
+  border-color: var(--color-primary);
+}
+
+.competitor__next kbd {
+  padding: 0 0.45em;
+  font-family: inherit;
+  font-size: 0.8em;
+  border: 1px solid currentColor;
+  border-radius: 0.4em;
+  opacity: 0.6;
+}
+
+/* Competidor terminou as tentativas: chama atenção para o próximo. */
+.competitor__next--suggested {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg-deep);
+  animation: competitor-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes competitor-pulse {
+  50% {
+    box-shadow: 0 0 0 0.5rem var(--color-primary-soft);
+  }
 }

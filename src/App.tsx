@@ -1,17 +1,20 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import type { Penalty, Settings } from './types';
-import { bestSolve, competitorKey, isSettings } from './lib/solves';
+import { competitorKey, isSettings } from './lib/solves';
+import { ATTEMPTS_PER_COMPETITOR, buildRanking, summarizeCompetitor } from './lib/ranking';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useSolves } from './hooks/useSolves';
 import { useTimer } from './hooks/useTimer';
 import { useKeyboardControls } from './hooks/useKeyboardControls';
+import { useHotkey } from './hooks/useHotkey';
 import { Header } from './components/Header';
 import { InspectionToggle } from './components/InspectionToggle';
 import { CompetitorInput } from './components/CompetitorInput';
 import { TimerDisplay } from './components/TimerDisplay';
 import { SolveActions } from './components/SolveActions';
 import { SolveList } from './components/SolveList';
-import { MascotCard } from './components/MascotCard';
+import { SidebarTabs, type SidebarView } from './components/SidebarTabs';
+import { RankingList } from './components/RankingList';
 
 const SETTINGS_KEY = 'ctrlplay-timer:settings:v1';
 const DEFAULT_SETTINGS: Settings = { inspection: false, competitor: '' };
@@ -35,9 +38,23 @@ export function App() {
     return solves.filter((solve) => competitorKey(solve.competitor) === key);
   }, [solves, settings.competitor]);
 
-  const best = useMemo(() => bestSolve(competitorSolves), [competitorSolves]);
+  const summary = useMemo(() => summarizeCompetitor(competitorSolves), [competitorSolves]);
+  const ranking = useMemo(() => buildRanking(solves), [solves]);
   const lastSolve = competitorSolves[0];
   const atRest = timer.phase === 'idle' || timer.phase === 'stopped';
+
+  const [sidebarView, setSidebarView] = useState<SidebarView>('solves');
+  useHotkey('KeyR', () => setSidebarView((view) => (view === 'solves' ? 'ranking' : 'solves')), atRest);
+
+  const competitorInputRef = useRef<HTMLInputElement>(null);
+  const startNextCompetitor = (): void => {
+    setSettings((prev) => ({ ...prev, competitor: '' }));
+    setSidebarView('solves');
+    competitorInputRef.current?.focus();
+  };
+  useHotkey('KeyN', startNextCompetitor, atRest);
+  const competitorFinished =
+    settings.competitor.trim() !== '' && summary.attempts.length >= ATTEMPTS_PER_COMPETITOR;
 
   const togglePenalty = (penalty: Exclude<Penalty, 'none'>): void => {
     if (!lastSolve) return;
@@ -63,7 +80,10 @@ export function App() {
           <CompetitorInput
             value={settings.competitor}
             disabled={!atRest}
+            suggestNext={competitorFinished}
+            inputRef={competitorInputRef}
             onChange={(competitor) => setSettings((prev) => ({ ...prev, competitor }))}
+            onNext={startNextCompetitor}
           />
         </div>
         <TimerDisplay
@@ -84,13 +104,17 @@ export function App() {
       </main>
 
       <aside className="app__sidebar dim-when-running">
-        <SolveList
-          competitor={settings.competitor}
-          solves={competitorSolves}
-          best={best}
-          onDelete={confirmDelete}
-        />
-        <MascotCard />
+        <SidebarTabs view={sidebarView} onChange={setSidebarView} />
+        {sidebarView === 'solves' ? (
+          <SolveList
+            competitor={settings.competitor}
+            solves={competitorSolves}
+            summary={summary}
+            onDelete={confirmDelete}
+          />
+        ) : (
+          <RankingList entries={ranking} currentCompetitor={settings.competitor} />
+        )}
       </aside>
     </div>
   );

@@ -75,6 +75,17 @@ img {
   gap: var(--gap);
 }
 
+/* Cartão da lateral (Tempos / Ranking). */
+.panel {
+  padding: var(--gap);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+}
+
+.text-dnf {
+  color: var(--color-dnf);
+}
+
 /* Durante o solve, só o tempo importa. */
 .dim-when-running {
   transition: opacity var(--transition);
