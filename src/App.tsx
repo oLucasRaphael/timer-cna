@@ -22,12 +22,17 @@ import { SolveActions } from './components/SolveActions';
 import { SolveList } from './components/SolveList';
 import { SidebarTabs, type SidebarView } from './components/SidebarTabs';
 import { RankingList } from './components/RankingList';
+import { ShareStatus } from './components/ShareStatus';
+import { useServerInfo } from './sync/useServerInfo';
+import { useStatePublisher } from './sync/useStatePublisher';
+import { useLivePublisher } from './sync/useLivePublisher';
+import type { LiveTimer, SharedState } from './sync/types';
 
 const SETTINGS_KEY = 'ctrlplay-timer:settings:v1';
 
 export function App() {
   const [settings, setSettings] = useLocalStorage<Settings>(SETTINGS_KEY, DEFAULT_SETTINGS, parseSettings);
-  const { solves, addSolve, setPenalty, removeSolve } = useSolves();
+  const { solves, addSolve, setPenalty, removeSolve, replaceAll } = useSolves();
   const isStackmat = settings.mode === 'stackmat';
   const competitor = settings.competitor.trim();
 
@@ -88,6 +93,28 @@ export function App() {
       });
   const atRest = isStackmat ? phase !== 'running' : timer.phase === 'idle' || timer.phase === 'stopped';
 
+  // --- Compartilhamento com os telões (só quando servido pelo servidor do placar) ---
+  const server = useServerInfo();
+  const publishing = server.status === 'connected' && server.canEdit;
+  const sharedState = useMemo<SharedState>(
+    () => ({ competitor: settings.competitor, solves }),
+    [settings.competitor, solves],
+  );
+  const restoreFromServer = useCallback(
+    (remote: SharedState) => {
+      replaceAll(remote.solves);
+      setSettings((prev) => ({ ...prev, competitor: remote.competitor }));
+    },
+    [replaceAll, setSettings],
+  );
+  const publishStatus = useStatePublisher({ enabled: publishing, state: sharedState, onRestore: restoreFromServer });
+  const runningMs = isStackmat ? stackmat.liveTimeMs : timer.elapsedMs;
+  const liveTimer = useMemo<LiveTimer>(
+    () => ({ phase, text: display.text, runningMs: phase === 'running' ? runningMs : null }),
+    [phase, display.text, runningMs],
+  );
+  useLivePublisher(publishing, liveTimer);
+
   // --- Lateral e atalhos ---
   const [sidebarView, setSidebarView] = useState<SidebarView>('solves');
   useHotkey('KeyR', () => setSidebarView((view) => (view === 'solves' ? 'ranking' : 'solves')), atRest);
@@ -142,6 +169,7 @@ export function App() {
             onChange={(inspection) => setSettings((prev) => ({ ...prev, inspection }))}
           />
         )}
+        {publishing && <ShareStatus status={publishStatus} addresses={server.addresses} />}
       </Header>
 
       <main className="app__main">

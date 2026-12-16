@@ -12,6 +12,8 @@ export interface UseSolvesResult {
   addSolve: (solve: NewSolve) => void;
   setPenalty: (id: string, penalty: Penalty) => void;
   removeSolve: (id: string) => void;
+  /** Substitui todos os tempos (recuperação a partir do servidor). */
+  replaceAll: (solves: Solve[]) => void;
 }
 
 export function useSolves(): UseSolvesResult {
@@ -38,5 +40,7 @@ export function useSolves(): UseSolvesResult {
     [setSolves],
   );
 
-  return { solves, addSolve, setPenalty, removeSolve };
+  const replaceAll = useCallback((next: Solve[]) => setSolves(next), [setSolves]);
+
+  return { solves, addSolve, setPenalty, removeSolve, replaceAll };
 }
