@@ -16,6 +16,7 @@ interface UseStatePublisherOptions {
 
 const DEBOUNCE_MS = 150;
 const RETRY_MS = 3000;
+const HEARTBEAT_MS = 5000;
 
 async function putState(state: SharedState): Promise<boolean> {
   try {
@@ -82,6 +83,28 @@ export function useStatePublisher({ enabled, state, onRestore }: UseStatePublish
       window.clearTimeout(timer);
     };
   }, [enabled, ready, state]);
+
+  // Verificação periódica: percebe o servidor fora do ar mesmo sem mudanças, e reenvia tudo quando ele volta.
+  const statusRef = useRef(status);
+  useEffect(() => {
+    statusRef.current = status;
+  }, [status]);
+  useEffect(() => {
+    if (!enabled || !ready) return;
+    let cancelled = false;
+    const id = window.setInterval(async () => {
+      const alive = await fetch('/api/info', { cache: 'no-store' })
+        .then((response) => response.ok)
+        .catch(() => false);
+      if (cancelled) return;
+      if (!alive) setStatus('error');
+      else if (statusRef.current === 'error') setStatus((await putState(latestRef.current)) ? 'ok' : 'error');
+    }, HEARTBEAT_MS);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, [enabled, ready]);
 
   return enabled ? status : 'off';
 }
