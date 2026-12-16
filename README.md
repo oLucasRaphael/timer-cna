@@ -14,6 +14,46 @@ npm test         # testes (decodificador Stackmat, regras de salvamento)
 
 > O navegador só libera o microfone em `localhost` ou HTTPS. Use `npm run dev` ou `npm run preview` na própria máquina. Abrir o `dist/index.html` direto como arquivo não funciona no modo QiYi.
 
+## Placar e telão na rede da escola
+
+Um computador é o **placar**: registra os tempos, com o QiYi ou o teclado. Os outros são **telões**: veem tudo ao vivo, sem poder editar.
+
+**No computador do placar** (precisa do Node.js):
+
+```bash
+npm install
+npm run build
+npm start
+```
+
+O terminal mostra dois endereços:
+
+- **`http://localhost:8080`:** abra neste computador. É o placar, e o QiYi funciona aqui.
+- **`http://192.168.x.x:8080`:** abra nos outros computadores, no navegador. É o telão: não precisa instalar nada.
+
+O placar mostra no topo o endereço do telão e avisa se perder a conexão com o servidor. O telão mostra "Ao vivo" ou "Reconectando ao placar…", e reconecta sozinho.
+
+Para usar um segundo monitor como telão no próprio computador do placar, abra `http://localhost:8080/?telao`.
+
+### Se o telão não abrir
+
+- **Firewall do Windows:** na primeira vez que rodar `npm start`, o Windows pergunta se libera o Node.js. Marque **Redes privadas** e permita. Se já negou, libere em *Firewall do Windows › Permitir um aplicativo*.
+- **Rede:** todos precisam estar na mesma rede. Algumas redes Wi-Fi de escola isolam os aparelhos entre si. Nesse caso, use um roteador próprio ou fale com a TI. Teste antes do dia da competição.
+- **O endereço mudou:** o IP pode mudar quando o computador reconecta na rede. O terminal e o topo do placar mostram sempre o endereço atual.
+- **Porta ocupada:** rode com outra porta: `PORT=8081 npm start`. No PowerShell: `$env:PORT=8081; npm start`.
+
+### Onde ficam os dados
+
+- O servidor grava tudo em `data/competicao.json`.
+- O navegador do placar também guarda uma cópia. Se os dados do navegador forem apagados, o placar recupera os tempos do servidor ao abrir.
+- **Para começar uma competição do zero:** pare o servidor, apague `data/competicao.json` e limpe os dados do site no navegador do placar.
+
+### Desenvolvimento
+
+- `npm start` roda o servidor (porta 8080).
+- Em outro terminal, `npm run dev` roda o app em modo de desenvolvimento e encaminha `/api` para o servidor.
+- Sem o servidor, o app funciona sozinho, como antes, sem telão.
+
 ## Como usar
 
 - **Segure ESPAÇO**: o tempo fica vermelho e, após 0,3 s, verde. **Solte** para iniciar.
