@@ -19,7 +19,13 @@ export type TimerPhase =
   | 'running'
   | 'stopped';
 
+/** Origem do tempo: teclado (espaço) ou cronômetro QiYi pela entrada de áudio. */
+export type TimerMode = 'keyboard' | 'stackmat';
+
 export interface Settings {
   inspection: boolean;
   competitor: string;
+  mode: TimerMode;
+  /** Entrada de áudio do cronômetro (null = padrão do sistema). */
+  audioDeviceId: string | null;
 }

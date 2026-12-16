@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import type { NewSolve, Penalty, Solve } from '../types';
-import { createId, isSolveList } from '../lib/solves';
+import { createId, parseSolveList } from '../lib/solves';
 import { useLocalStorage } from './useLocalStorage';
 
 const STORAGE_KEY = 'ctrlplay-timer:solves:v1';
@@ -15,7 +15,7 @@ export interface UseSolvesResult {
 }
 
 export function useSolves(): UseSolvesResult {
-  const [solves, setSolves] = useLocalStorage<Solve[]>(STORAGE_KEY, EMPTY, isSolveList);
+  const [solves, setSolves] = useLocalStorage<Solve[]>(STORAGE_KEY, EMPTY, parseSolveList);
 
   const addSolve = useCallback(
     (solve: NewSolve) => {

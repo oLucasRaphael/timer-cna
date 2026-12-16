@@ -1,4 +1,4 @@
-import type { Penalty, Settings, Solve } from '../types';
+import type { Penalty, Settings, Solve, TimerMode } from '../types';
 
 /** Tempo que conta para o ranking, ou null se for DNF. */
 export function effectiveTime(solve: Solve): number | null {
@@ -44,8 +44,28 @@ export function isSolveList(value: unknown): value is Solve[] {
   return Array.isArray(value) && value.every(isSolve);
 }
 
-export function isSettings(value: unknown): value is Settings {
-  if (typeof value !== 'object' || value === null) return false;
+export const DEFAULT_SETTINGS: Settings = {
+  inspection: false,
+  competitor: '',
+  mode: 'keyboard',
+  audioDeviceId: null,
+};
+
+const TIMER_MODES: readonly TimerMode[] = ['keyboard', 'stackmat'];
+
+/**
+ * Lê as configurações salvas, completando campos ausentes com o padrão
+ * (configurações de versões anteriores continuam valendo).
+ */
+export function parseSettings(value: unknown): Settings | null {
+  if (typeof value !== 'object' || value === null) return null;
   const v = value as Record<string, unknown>;
-  return typeof v.inspection === 'boolean' && typeof v.competitor === 'string';
+  return {
+    inspection: typeof v.inspection === 'boolean' ? v.inspection : DEFAULT_SETTINGS.inspection,
+    competitor: typeof v.competitor === 'string' ? v.competitor : DEFAULT_SETTINGS.competitor,
+    mode: TIMER_MODES.includes(v.mode as TimerMode) ? (v.mode as TimerMode) : DEFAULT_SETTINGS.mode,
+    audioDeviceId: typeof v.audioDeviceId === 'string' ? v.audioDeviceId : DEFAULT_SETTINGS.audioDeviceId,
+  };
 }
+
+export const parseSolveList = (value: unknown): Solve[] | null => (isSolveList(value) ? value : null);

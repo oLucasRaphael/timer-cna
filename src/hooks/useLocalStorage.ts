@@ -1,17 +1,19 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 
-/** Estado React persistido no localStorage, com validação do que foi lido. */
+/**
+ * Estado React persistido no localStorage. `parse` valida (e pode migrar) o que foi lido;
+ * se devolver null, usa o fallback.
+ */
 export function useLocalStorage<T>(
   key: string,
   fallback: T,
-  isValid: (value: unknown) => value is T,
+  parse: (value: unknown) => T | null,
 ): [T, Dispatch<SetStateAction<T>>] {
   const [value, setValue] = useState<T>(() => {
     try {
       const raw = localStorage.getItem(key);
       if (raw === null) return fallback;
-      const parsed: unknown = JSON.parse(raw);
-      return isValid(parsed) ? parsed : fallback;
+      return parse(JSON.parse(raw)) ?? fallback;
     } catch {
       return fallback;
     }

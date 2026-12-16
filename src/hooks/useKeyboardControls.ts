@@ -11,8 +11,9 @@ type TimerControls = Pick<UseTimerResult, 'press' | 'release' | 'stop' | 'cancel
  * - Esc → cancela inspeção/preparação
  * Teclas digitadas em campos de texto são ignoradas.
  */
-export function useKeyboardControls({ press, release, stop, cancel }: TimerControls): void {
+export function useKeyboardControls({ press, release, stop, cancel }: TimerControls, enabled = true): void {
   useEffect(() => {
+    if (!enabled) return;
     const onKeyDown = (event: KeyboardEvent): void => {
       // Com o timer rodando, qualquer tecla para — mesmo com foco num campo.
       if (!event.repeat && stop()) {
@@ -42,5 +43,5 @@ export function useKeyboardControls({ press, release, stop, cancel }: TimerContr
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
-  }, [press, release, stop, cancel]);
+  }, [press, release, stop, cancel, enabled]);
 }
