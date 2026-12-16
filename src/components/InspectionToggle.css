@@ -1,0 +1,24 @@
+.inspection-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 0.9em;
+  border: 2px solid var(--color-surface-strong);
+  border-radius: 999px;
+  background: var(--color-surface);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.inspection-toggle__state {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.inspection-toggle--on {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.inspection-toggle--on .inspection-toggle__state {
+  color: var(--color-primary);
+}

@@ -1,0 +1,28 @@
+/* Paleta estimada a partir do logo Ctrl+Play — troque aqui pelos códigos oficiais. */
+:root {
+  --color-bg: #0e2a36;
+  --color-bg-deep: #081c25;
+  --color-surface: #163e4f;
+  --color-surface-strong: #1c4d61;
+  --color-primary: #f7871f;
+  --color-primary-soft: rgba(247, 135, 31, 0.18);
+  --color-secondary: #1c6e8a;
+  --color-text: #ffffff;
+  --color-text-muted: #a9c4cf;
+
+  --color-holding: #e53935;
+  --color-ready: #43d17a;
+  --color-inspecting: var(--color-primary);
+  --color-dnf: #ff6b6b;
+
+  --font-family: 'Fredoka Variable', 'Fredoka', system-ui, sans-serif;
+
+  --size-timer: clamp(6rem, 17vw, 20rem);
+  --size-competitor: clamp(1.5rem, 2.5vw, 2.5rem);
+  --size-body: clamp(1rem, 1.3vw, 1.5rem);
+
+  --radius: 1rem;
+  --gap: clamp(0.75rem, 1.5vw, 1.75rem);
+  --sidebar-width: clamp(16rem, 22vw, 28rem);
+  --transition: 180ms ease;
+}
