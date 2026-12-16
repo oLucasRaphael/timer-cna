@@ -1,0 +1,19 @@
+.competitor-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.competitor-name__label {
+  font-size: var(--size-body);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+}
+
+.competitor-name__value {
+  font-size: calc(var(--size-competitor) * 1.4);
+  font-weight: 600;
+  color: var(--color-primary);
+}

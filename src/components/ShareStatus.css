@@ -1,0 +1,18 @@
+.share-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  font-size: 0.8em;
+  color: var(--color-text-muted);
+}
+
+.share-status__address {
+  margin-right: 0.6em;
+  color: var(--color-ready);
+  font-variant-numeric: tabular-nums;
+}
+
+.share-status--error {
+  color: var(--color-dnf);
+}

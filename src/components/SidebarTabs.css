@@ -1,0 +1,38 @@
+.sidebar-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  background: var(--color-surface);
+  border-radius: 999px;
+}
+
+.sidebar-tabs__tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 0.4em 0.8em;
+  font-weight: 600;
+  background: none;
+  border: none;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  transition: background var(--transition), color var(--transition);
+}
+
+.sidebar-tabs__tab[aria-selected='true'] {
+  background: var(--color-primary);
+  color: var(--color-bg-deep);
+}
+
+.sidebar-tabs__hint {
+  padding: 0.1em 0.5em;
+  margin-right: 0.3rem;
+  font-family: inherit;
+  font-size: 0.8em;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-surface-strong);
+  border-radius: 0.4em;
+}

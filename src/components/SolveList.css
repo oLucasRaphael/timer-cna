@@ -1,0 +1,140 @@
+.solve-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.solve-list__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.solve-list__competitor {
+  margin: 0;
+  font-size: 1.2em;
+  color: var(--color-primary);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.solve-list__progress {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.solve-list__stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.solve-list__stat {
+  padding: 0.5em 0.75em;
+  border-radius: calc(var(--radius) * 0.75);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.solve-list__stat dt {
+  font-size: 0.85em;
+  color: var(--color-text-muted);
+}
+
+.solve-list__stat dd {
+  margin: 0;
+  font-size: 1.3em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.solve-list__stat--highlight {
+  background: var(--color-primary-soft);
+}
+
+.solve-list__stat--highlight dt {
+  color: var(--color-primary);
+}
+
+.solve-list__empty {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.solve-list__items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.solve-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.35em 0.6em;
+  border: 2px solid transparent;
+  border-radius: calc(var(--radius) * 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.solve-item:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.solve-item__number {
+  min-width: 2.2em;
+  color: var(--color-text-muted);
+}
+
+.solve-item__time {
+  font-weight: 600;
+}
+
+.solve-item--best {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.solve-item__trophy {
+  color: var(--color-primary);
+}
+
+.solve-item--dnf .solve-item__time {
+  color: var(--color-dnf);
+}
+
+.solve-item--extra {
+  opacity: 0.45;
+}
+
+.solve-item__delete {
+  margin-left: auto;
+  display: inline-flex;
+  padding: 0.3em;
+  background: none;
+  border: none;
+  border-radius: 0.4em;
+  color: var(--color-text-muted);
+  opacity: 0.5;
+  transition: opacity var(--transition), color var(--transition);
+}
+
+.solve-item:hover .solve-item__delete,
+.solve-item__delete:focus-visible {
+  opacity: 1;
+}
+
+.solve-item__delete:hover {
+  color: var(--color-dnf);
+}

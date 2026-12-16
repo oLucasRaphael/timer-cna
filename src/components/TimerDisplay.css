@@ -1,0 +1,47 @@
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--color-text);
+  transition: color var(--transition);
+}
+
+.timer__value {
+  font-size: var(--size-timer);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer__digit {
+  display: inline-block;
+  width: 0.62em;
+  text-align: center;
+}
+
+.timer__symbol {
+  display: inline-block;
+}
+
+.timer__hint {
+  margin: 0.5rem 0 0;
+  font-size: var(--size-body);
+  color: var(--color-text-muted);
+}
+
+.timer--inspecting {
+  color: var(--color-inspecting);
+}
+
+.timer--holding {
+  color: var(--color-holding);
+}
+
+.timer--ready {
+  color: var(--color-ready);
+}
+
+.timer--dnf {
+  color: var(--color-dnf);
+}
